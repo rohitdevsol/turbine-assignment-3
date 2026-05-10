@@ -17,4 +17,8 @@ spl-token-2022 = "11.0.0"
 spl-token-interface = "1.0.0"
 spl-token = "7"
 solana-transaction-status = "2.1.21"
+
+
+mpl-core = "0.9.1"
 tokio = { version = "1.52.3", features = ["full"] }
+dotenvy = "0.15.7"

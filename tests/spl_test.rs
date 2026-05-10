@@ -1,4 +1,5 @@
 use anyhow::Result;
+use dotenvy::dotenv;
 use solana_client::nonblocking::rpc_client::RpcClient;
 use solana_commitment_config::CommitmentConfig;
 use spl_token::solana_program::program_pack::Pack;
@@ -7,8 +8,9 @@ use turbine_3_assignment::spl_token::create_token_flow;
 
 #[tokio::test]
 async fn test_spl_token_creation_flow() -> Result<()> {
+    dotenv().ok();
     let rpc_client = RpcClient::new_with_commitment(
-        "https://api.devnet.solana.com".to_string(),
+        std::env::var("RPC_URL")?.to_string(),
         CommitmentConfig::confirmed()
     );
 

@@ -1,29 +1,22 @@
 use anyhow::Result;
-
+use std::env;
 use mpl_token_metadata::{
     accounts::Metadata,
     instructions::{ CreateV1, CreateV1InstructionArgs },
     types::{ TokenStandard },
 };
-
 use solana_client::nonblocking::rpc_client::RpcClient;
-
-use solana_commitment_config::CommitmentConfig;
-
 use solana_sdk::{
     program_pack::Pack,
     pubkey::Pubkey,
     signature::{ Keypair, Signature, Signer, read_keypair_file },
     transaction::Transaction,
 };
-
 use solana_system_interface::instruction::create_account;
-
 use spl_associated_token_account_interface::{
     address::get_associated_token_address,
     instruction::create_associated_token_account,
 };
-
 use spl_token_interface::{
     id as token_program_id,
     instruction::{ initialize_mint, mint_to_checked, transfer_checked },
@@ -39,9 +32,8 @@ pub struct TokenFlowResult {
 
 pub async fn create_token_flow(rpc_client: &RpcClient) -> Result<TokenFlowResult> {
     // i am the payer so I will load my wallet
-    let payer = read_keypair_file(
-        shellexpand::tilde("~/.config/solana/id.json").to_string()
-    ).unwrap();
+    let wallet_path = env::var("WALLET_PATH")?;
+    let payer = read_keypair_file(shellexpand::tilde(&wallet_path).to_string()).unwrap();
 
     let mint = Keypair::new();
     let receiver = Keypair::new();
@@ -52,6 +44,7 @@ pub async fn create_token_flow(rpc_client: &RpcClient) -> Result<TokenFlowResult
     let receiver_ata = get_associated_token_address(&receiver.pubkey(), &mint.pubkey());
     let (metadata_pda, _) = Metadata::find_pda(&mint.pubkey());
 
+    let token_metadata_uri = env::var("TOKEN_METADATA_URI")?;
     let create_metadata_ix = (CreateV1 {
         metadata: metadata_pda,
         master_edition: None,
@@ -65,7 +58,7 @@ pub async fn create_token_flow(rpc_client: &RpcClient) -> Result<TokenFlowResult
     }).instruction(CreateV1InstructionArgs {
         name: "TurbineCoin".to_string(),
         symbol: "Turbine".to_string(),
-        uri: "https://raw.githubusercontent.com/rohitdevsol/turbine-assignment-3/refs/heads/master/metadata.json".to_string(),
+        uri: token_metadata_uri.to_string(),
         seller_fee_basis_points: 0,
         primary_sale_happened: false,
         is_mutable: true,
