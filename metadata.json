@@ -1,0 +1,12 @@
+{
+    "name": "TurbineCoin",
+    "symbol": "Turbine",
+    "description": "Test token for my assignment",
+    "image": "https://www.mijnserie.nl/mindhunter/nieuws/13135-mindhunter-definitief-gecanceld-door-netflix/",
+    "attributes": [
+        {
+            "trait_type": "Item",
+            "value": "No idea what this means"
+        }
+    ]
+}
