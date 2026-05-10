@@ -62,7 +62,7 @@ async fn main() -> Result<()> {
     }).instruction(CreateV1InstructionArgs {
         name: "TurbineCoin".to_string(),
         symbol: "Turbine".to_string(),
-        uri: "".to_string(),
+        uri: "https://raw.githubusercontent.com/rohitdevsol/turbine-assignment-3/refs/heads/master/metadata.json".to_string(),
         seller_fee_basis_points: 0,
         primary_sale_happened: false,
         is_mutable: true,
